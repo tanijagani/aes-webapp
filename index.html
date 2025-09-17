@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AES Encryption Web Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+      body { background:#f6f8fa; font-family:Arial; }
+      .container { max-width:600px; margin:40px auto; background:#fff;
+        border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.07); padding:30px; }
+      h1 { color:#1a237e; margin-bottom:18px; text-align:center; }
+      input,textarea { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:6px; }
+      button { padding:10px 20px; margin:5px; border:none; border-radius:6px; background:#3949ab; color:#fff; cursor:pointer; }
+      button:hover { background:#1976d2; }
+      pre { background:#eee; padding:10px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AES Encrypt/Decrypt Tool</h1>
+    <input id="text" placeholder="Enter text or ciphertext">
+    <input id="key" placeholder="Enter key" type="password">
+    <br>
+    <button onclick="encrypt()">Encrypt</button>
+    <button onclick="decrypt()">Decrypt</button>
+    <h3>Output:</h3>
+    <pre id="output"></pre>
+  </div>
+
+  <script>
+    async function encrypt() {
+      let text = document.getElementById("text").value;
+      let key = document.getElementById("key").value;
+      let res = await fetch("/encrypt", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text, key})
+      });
+      let data = await res.json();
+      document.getElementById("output").innerText = data.ciphertext;
+    }
+
+    async function decrypt() {
+      let text = document.getElementById("text").value;
+      let key = document.getElementById("key").value;
+      let res = await fetch("/decrypt", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text, key})
+      });
+      let data = await res.json();
+      document.getElementById("output").innerText = data.plaintext;
+    }
+  </script>
+</body>
+</html>
